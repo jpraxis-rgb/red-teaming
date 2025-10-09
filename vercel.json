@@ -1,0 +1,13 @@
+{
+    "functions": {
+        "api/compare.js": {
+            "maxDuration": 30
+        }
+    },
+    "routes": [
+        {
+            "src": "/api/compare",
+            "dest": "/api/compare.js"
+        }
+    ]
+}

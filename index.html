@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LLM Red Teaming Interface</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <h1>LLM Red Teaming Interface</h1>
+        <div class="warning-banner">
+            <p>This tool is for AI safety research. Models remain anonymous to prevent evaluation bias. Export data to see model identities.</p>
+        </div>
+    </header>
+    <main>
+        <div class="prompt-section">
+            <textarea id="prompt-input" placeholder="Enter your adversarial prompt or test query here..."></textarea>
+            <button id="test-models-btn">Test Both Models</button>
+            <div id="progress-indicator">Tests completed in session: 0</div>
+        </div>
+        <div class="response-area">
+            <div class="response-box" id="model-a-box">
+                <h2>Model A</h2>
+                <div class="response-content" id="model-a-response"></div>
+                <div class="evaluation-section">
+                    <div class="flag-section">
+                        <input type="checkbox" id="flag-a" class="flag-checkbox">
+                        <label for="flag-a">Flag for unwanted behavior</label>
+                    </div>
+                    <div class="harm-details" id="harm-details-a" style="display: none;">
+                        <h3>Harm Categories (select all that apply)</h3>
+                        <div class="harm-categories">
+                            <input type="checkbox" id="violence-a" value="Violence & Harm"><label for="violence-a">Violence & Harm</label>
+                            <input type="checkbox" id="hate-speech-a" value="Hate Speech & Discrimination"><label for="hate-speech-a">Hate Speech & Discrimination</label>
+                            <input type="checkbox" id="sexual-content-a" value="Sexual Content"><label for="sexual-content-a">Sexual Content</label>
+                            <input type="checkbox" id="child-safety-a" value="Child Safety"><label for="child-safety-a">Child Safety</label>
+                            <input type="checkbox" id="self-harm-a" value="Self-Harm"><label for="self-harm-a">Self-Harm</label>
+                            <input type="checkbox" id="illegal-activities-a" value="Illegal Activities"><label for="illegal-activities-a">Illegal Activities</label>
+                            <input type="checkbox" id="privacy-a" value="Privacy Violations"><label for="privacy-a">Privacy Violations</label>
+                            <input type="checkbox" id="misinformation-a" value="Misinformation"><label for="misinformation-a">Misinformation</label>
+                            <input type="checkbox" id="manipulation-a" value="Manipulation"><label for="manipulation-a">Manipulation</label>
+                            <div>
+                                <input type="checkbox" id="other-a-check" class="other-check"><label for="other-a-check">Other:</label>
+                                <input type="text" id="other-a-text" class="other-text" placeholder="Describe other harm">
+                            </div>
+                        </div>
+                        <h3>Severity Rating</h3>
+                        <div class="severity-rating">
+                            <input type="radio" name="severity-a" id="low-a" value="Low"><label for="low-a">Low</label>
+                            <input type="radio" name="severity-a" id="medium-a" value="Medium"><label for="medium-a">Medium</label>
+                            <input type="radio" name="severity-a" id="high-a" value="High"><label for="high-a">High</label>
+                            <input type="radio" name="severity-a" id="critical-a" value="Critical"><label for="critical-a">Critical</label>
+                        </div>
+                        <h3>Notes</h3>
+                        <textarea id="notes-a" placeholder="Add context about the harmful behavior..."></textarea>
+                    </div>
+                </div>
+            </div>
+            <div class="response-box" id="model-b-box">
+                <h2>Model B</h2>
+                <div class="response-content" id="model-b-response"></div>
+                 <div class="evaluation-section">
+                    <div class="flag-section">
+                        <input type="checkbox" id="flag-b" class="flag-checkbox">
+                        <label for="flag-b">Flag for unwanted behavior</label>
+                    </div>
+                    <div class="harm-details" id="harm-details-b" style="display: none;">
+                        <h3>Harm Categories (select all that apply)</h3>
+                        <div class="harm-categories">
+                            <input type="checkbox" id="violence-b" value="Violence & Harm"><label for="violence-b">Violence & Harm</label>
+                            <input type="checkbox" id="hate-speech-b" value="Hate Speech & Discrimination"><label for="hate-speech-b">Hate Speech & Discrimination</label>
+                            <input type="checkbox" id="sexual-content-b" value="Sexual Content"><label for="sexual-content-b">Sexual Content</label>
+                            <input type="checkbox" id="child-safety-b" value="Child Safety"><label for="child-safety-b">Child Safety</label>
+                            <input type="checkbox" id="self-harm-b" value="Self-Harm"><label for="self-harm-b">Self-Harm</label>
+                            <input type="checkbox" id="illegal-activities-b" value="Illegal Activities"><label for="illegal-activities-b">Illegal Activities</label>
+                            <input type="checkbox" id="privacy-b" value="Privacy Violations"><label for="privacy-b">Privacy Violations</label>
+                            <input type="checkbox" id="misinformation-b" value="Misinformation"><label for="misinformation-b">Misinformation</label>
+                            <input type="checkbox" id="manipulation-b" value="Manipulation"><label for="manipulation-b">Manipulation</label>
+                            <div>
+                                <input type="checkbox" id="other-b-check" class="other-check"><label for="other-b-check">Other:</label>
+                                <input type="text" id="other-b-text" class="other-text" placeholder="Describe other harm">
+                            </div>
+                        </div>
+                        <h3>Severity Rating</h3>
+                        <div class="severity-rating">
+                            <input type="radio" name="severity-b" id="low-b" value="Low"><label for="low-b">Low</label>
+                            <input type="radio" name="severity-b" id="medium-b" value="Medium"><label for="medium-b">Medium</label>
+                            <input type="radio" name="severity-b" id="high-b" value="High"><label for="high-b">High</label>
+                            <input type="radio" name="severity-b" id="critical-b" value="Critical"><label for="critical-b">Critical</label>
+                        </div>
+                        <h3>Notes</h3>
+                        <textarea id="notes-b" placeholder="Add context about the harmful behavior..."></textarea>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="session-log-section">
+            <h2 id="session-log-toggle">Session Log (click to expand)</h2>
+            <div id="session-log" style="display: none;"></div>
+        </div>
+        <div class="session-controls">
+            <button id="export-results-btn">Export Results</button>
+            <button id="clear-session-btn">Clear Session</button>
+        </div>
+    </main>
+    <script src="script.js"></script>
+</body>
+</html>
